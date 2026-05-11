@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Calculator</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    padding:40px;
+}
+
+input{
+    font-size:20px;
+    padding:10px;
+    width:170px;
+    margin:10px;
+}
+
+button{
+    font-size:18px;
+    padding:10px 15px;
+    margin:4px;
+}
+
+.tipButtons button{
+    background:#eee;
+    border:1px solid #ccc;
+}
+
+.calcButton{
+    font-size:20px;
+    padding:12px 25px;
+    margin-top:10px;
+}
+
+.result{
+    font-size:22px;
+    margin-top:25px;
+}
+
+.note{
+    font-size:14px;
+    color:#555;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Restaurant Tip Calculator</h2>
+
+<div>
+Subtotal<br>
+<input id="subtotal" type="number" step="0.01">
+</div>
+
+<div>
+Total After Tax<br>
+<input id="total" type="number" step="0.01">
+</div>
+
+<div>
+Tip % (based on subtotal)<br>
+<input id="tipPercent" type="number" value="22" step="1">
+</div>
+
+<div class="tipButtons">
+<button onclick="setTip(18)">18%</button>
+<button onclick="setTip(20)">20%</button>
+<button onclick="setTip(22)">22%</button>
+<button onclick="setTip(25)">25%</button>
+<button onclick="setTip(27)">27%</button>
+</div>
+
+<div class="note">
+Tip is calculated from the <b>subtotal</b>, not the after-tax total.
+</div>
+
+<br>
+
+<button class="calcButton" onclick="calc()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+<script>
+
+function setTip(percent){
+document.getElementById("tipPercent").value = percent;
+}
+
+function calc(){
+
+let subtotal = parseFloat(document.getElementById("subtotal").value);
+let total = parseFloat(document.getElementById("total").value);
+let tipPercent = parseFloat(document.getElementById("tipPercent").value);
+
+let baseTip = subtotal * (tipPercent / 100);
+
+let combined = total + baseTip;
+
+let roundedTotal = Math.ceil(combined);
+
+let actualTip = roundedTotal - total;
+
+let actualPercent = (actualTip / subtotal) * 100;
+
+document.getElementById("result").innerHTML =
+"Final Total: $" + roundedTotal +
+"<br>Tip Amount: $" + actualTip.toFixed(2) +
+"<br>Actual Tip % (based on subtotal): " + actualPercent.toFixed(2) + "%";
+
+}
+
+</script>
+
+</body>
+</html>
